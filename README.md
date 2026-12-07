@@ -35,6 +35,7 @@ Inside `ramdisk.cpio` of Magisk-patched `boot.img`, patch the single occurrence 
 | `files/FirmwareInfo_Samfw.txt` | 719 B | `80daa81f48e8928827f804a34156f9d7cf2df2d7dc6160748d3b4296c674146f` | Exact stock firmware identifiers (`A127MUBSEDXJ2`) |
 | `scripts/patch_boot_2si.py` | — | — | Re-patches any Magisk `boot.img` (`skip_initramfs` -> `xxxx_initramfs`) |
 | `scripts/flash_boot_twrp.sh` | — | — | Pushes and flashes `boot_magisk_2si.img` to `/dev/block/by-name/boot` via TWRP ADB |
+| `scripts/debloat_a12s.sh` | — | — | Removes 39 carrier/TIM, OneDrive, Galaxy Store, Facebook/Instagram, OTA nag, and Samsung telemetry packages while keeping Play Store and core apps |
 | `docs/a12_forensic_plan.md` | — | — | Full pre-flash forensic audit & verification notes |
 
 > **Note:** Stock Samsung firmware archives (`BL`, `AP`, `CP`, `CSC` — ~5.5 GB total) exceed GitHub's 100 MB file limit. Download `SM-A127M` `ZTM` `A127MUBSEDXJ2` from SamFW using the details in `files/FirmwareInfo_Samfw.txt`.
@@ -94,7 +95,12 @@ python3 scripts/patch_boot_2si.py /path/to/magisk_boot.img /path/to/boot_magisk_
 ### Step 6: Verify Root
 ```bash
 adb shell "magisk -v; su -c id"
-# Expected: 27.0:MAGISK:R and uid=0(root)
+# Expected: 31.1:MAGISK:R and uid=0(root)
+```
+
+### Step 7: Debloat (TIM/Carrier, OneDrive, Galaxy Store, OTA Nags & Telemetry)
+```bash
+./scripts/debloat_a12s.sh
 ```
 
 ## Critical Warning
