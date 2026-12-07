@@ -24,7 +24,9 @@ Inside `ramdisk.cpio` of Magisk-patched `boot.img`, patch the single occurrence 
 
 | File | Size | SHA-256 | Purpose |
 | :--- | :--- | :--- | :--- |
-| `files/boot_magisk_2si.img` | 44 MB | `d8c7d481e6115d855c4ad0a8902612338f6a3acf11e1713be379cbad0ba3c5f9` | Ready-to-flash Magisk v27.0 `boot.img` with 2SI `skip_initramfs` patch applied |
+| `files/boot_magisk_v31.1.img` | 44 MB | `ebdac2839ea5dcf25f0fdf3e072be675e549268e2897381f5c26bcc26e9f4008` | **Recommended:** Live-verified Magisk `v31.1` `boot.img` (upstream 2SI fix, boots cleanly in ~30s) |
+| `files/Magisk-v31.1.apk` | 10 MB | `89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7` | Matching Magisk `v31.1` Manager APK |
+| `files/boot_magisk_2si.img` | 44 MB | `d8c7d481e6115d855c4ad0a8902612338f6a3acf11e1713be379cbad0ba3c5f9` | Magisk `v27.0` `boot.img` with manual 2SI `skip_initramfs` patch applied |
 | `files/vbmeta_magisk.img` | 9.6 KB | `141f0143f0ffdc41a898cf6e5e300b3ba1cf51daf6b51322b22c58f97c3c3682` | Magisk-patched `vbmeta.img` (`VERIFICATION_DISABLED`, accepted by `sboot`) |
 | `files/twrp-3.7.1_12-3-a12s.img.tar.xz` | 29 MB | `322e38265ba8877830359b2d652225b0dfc3ae8014e1d3c905d3b4f1663f2d31` | Official TWRP `3.7.1_12-3` for `a12s` (decompress with `xz -dk` before Odin flash) |
 | `files/Magisk-v27.0.apk` | 12 MB | `f511bd33d3242911d05b0939f910a3133ef2ba0e0ff1e098128f9f3cd0c16610` | Magisk v27.0 APK |
